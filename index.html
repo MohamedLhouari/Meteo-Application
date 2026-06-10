@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Météo Monde</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>⛅ Météo Monde</h1>
+
+    <form class="search-bar" id="search-form" role="search" aria-label="Rechercher une ville">
+      <input type="search" id="search-input" placeholder="Rechercher une ville…" autocomplete="off">
+      <button type="submit">Rechercher</button>
+    </form>
+
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="index.html" aria-current="page">Accueil</a></li>
+        <li><a href="#" id="config-toggle">Configuration</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Layout : sidebar gauche + contenu droite -->
+  <div class="page-layout">
+
+    <!-- Panneau de configuration — caché par défaut, toggle via JS au clic sur "Configuration" -->
+    <aside id="config-panel" aria-label="Configuration de l'affichage">
+      <h2>Configuration</h2>
+      <form id="config-form">
+
+        <fieldset>
+          <legend>Thème</legend>
+          <ul class="option-list">
+            <li><label><input type="radio" name="theme" id="radio-light" value="light" checked> Clair</label></li>
+            <li><label><input type="radio" name="theme" id="radio-dark"  value="dark"> Sombre</label></li>
+          </ul>
+        </fieldset>
+
+        <fieldset>
+          <legend>Données à afficher</legend>
+          <ul class="option-list">
+            <li><label><input type="checkbox" id="check-humidite"    checked> Humidité</label></li>
+            <li><label><input type="checkbox" id="check-pression"    checked> Pression</label></li>
+            <li><label><input type="checkbox" id="check-vent"        checked> Vent</label></li>
+            <li><label><input type="checkbox" id="check-visibilite"  checked> Visibilité</label></li>
+            <li><label><input type="checkbox" id="check-nuages"      checked> Couverture nuageuse</label></li>
+            <li><label><input type="checkbox" id="check-lever"       checked> Lever du soleil</label></li>
+            <li><label><input type="checkbox" id="check-coucher"     checked> Coucher du soleil</label></li>
+            <li><label><input type="checkbox" id="check-temp-range"  checked> Min / Max</label></li>
+            <li><label><input type="checkbox" id="check-coordonnees"> Coordonnées GPS</label></li>
+          </ul>
+        </fieldset>
+
+      </form>
+    </aside>
+
+    <!-- Contenu principal -->
+    <main>
+
+      <!-- Hero : ville + temp + icône -->
+      <article class="hero-card" id="hero-card">
+        <div class="hero-left">
+          <div class="hero-city"    id="hero-city">—</div>
+          <div class="hero-country" id="hero-country"></div>
+          <div class="hero-temp"><span id="hero-temp">—</span> °C</div>
+          <div class="hero-feels"   id="hero-feels"></div>
+        </div>
+        <div class="hero-right">
+          <img id="weather-icon" src="" alt="" style="display:none;">
+          <div class="hero-desc"   id="hero-desc"></div>
+          <div class="hero-minmax" id="hero-minmax"></div>
+        </div>
+      </article>
+
+      <!-- Grille de cartes détaillées -->
+      <div class="weather-grid" id="weather-grid">
+
+        <div class="w-card contenant" id="humidite">
+          <div class="w-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2C12 2 5 10 5 15a7 7 0 0014 0c0-5-7-13-7-13z"/>
+            </svg>
+          </div>
+          <div class="w-card-label">Humidité</div>
+          <div class="w-card-value"><span class="contenu">—</span> %</div>
+        </div>
+
+        <div class="w-card contenant" id="pression">
+          <div class="w-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div class="w-card-label">Pression</div>
+          <div class="w-card-value"><span class="contenu">—</span> hPa</div>
+        </div>
+
+        <div class="w-card contenant" id="vent">
+          <div class="w-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/>
+              <path d="M9.6 4.6A2 2 0 1 1 11 8H2"/>
+              <path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>
+            </svg>
+          </div>
+          <div class="w-card-label">Vent</div>
+          <div class="w-card-value"><span class="contenu">—</span> km/h</div>
+          <div class="w-card-sub" id="vent-dir"></div>
+        </div>
+
+        <div class="w-card contenant" id="visibilite">
+          <div class="w-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <div class="w-card-label">Visibilité</div>
+          <div class="w-card-value"><span class="contenu">—</span> km</div>
+        </div>
+
+        <div class="w-card contenant" id="nuages">
+          <div class="w-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
+            </svg>
+          </div>
+          <div class="w-card-label">Couverture nuageuse</div>
+          <div class="w-card-value"><span class="contenu">—</span> %</div>
+          <div class="w-card-sub" id="nuages-desc"></div>
+        </div>
+
+        <div class="w-card contenant" id="lever">
+          <div class="w-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1"  x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </div>
+          <div class="w-card-label">Lever du soleil</div>
+          <div class="w-card-value"><span class="contenu">—</span></div>
+        </div>
+
+        <div class="w-card contenant" id="coucher">
+          <div class="w-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 18a5 5 0 0 0-10 0"/>
+              <line x1="12" y1="2"  x2="12" y2="9"/>
+              <line x1="4.22" y1="10.22" x2="5.64" y2="11.64"/>
+              <line x1="1" y1="18" x2="3" y2="18"/>
+              <line x1="21" y1="18" x2="23" y2="18"/>
+              <line x1="18.36" y1="11.64" x2="19.78" y2="10.22"/>
+              <line x1="23" y1="22" x2="1" y2="22"/>
+              <polyline points="16 5 12 9 8 5"/>
+            </svg>
+          </div>
+          <div class="w-card-label">Coucher du soleil</div>
+          <div class="w-card-value"><span class="contenu">—</span></div>
+        </div>
+
+        <div class="w-card contenant" id="temp-range">
+          <div class="w-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+          </div>
+          <div class="w-card-label">Min / Max</div>
+          <div class="w-card-value"><span class="contenu">— / —</span> °C</div>
+        </div>
+
+        <div class="w-card contenant" id="coordonnees">
+          <div class="w-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <div class="w-card-label">Coordonnées GPS</div>
+          <div class="w-card-value" style="font-size:0.95rem;"><span class="contenu">—</span></div>
+        </div>
+
+      </div>
+
+      <p class="status-msg" id="status-msg" style="display:none;"></p>
+
+    </main>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 CentraleSupélec Inc. — <a href="contact.html">Mentions légales</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

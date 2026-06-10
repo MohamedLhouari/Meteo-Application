@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact – Météo Monde</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Centrage et largeur max spécifiques à la page contact */
+    .contact-main {
+      max-width: 720px;
+      width: 100%;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .contact-main h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-section {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      padding: 1.5rem;
+    }
+
+    .contact-section h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--primary-light);
+    }
+
+    .contact-section p {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .info-row {
+      display: flex;
+      flex-direction: column;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-row:last-child { border-bottom: none; }
+
+    .info-row dt {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .info-row dd { font-size: 0.92rem; margin-top: 0.1rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>⛅ Météo Monde</h1>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="index.html">Configuration</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="contact-main">
+
+    <h2>Contact &amp; Mentions légales</h2>
+
+    <section class="contact-section" aria-labelledby="contact-humain">
+      <h3 id="contact-humain">Équipe</h3>
+      <address>
+        <dl>
+          <div class="info-row">
+            <dt>Responsable éditorial</dt>
+            <dd>Jean-Baptiste Dupont</dd>
+          </div>
+          <div class="info-row">
+            <dt>Courriel</dt>
+            <dd><a href="mailto:contact@meteomonde.fr">contact@meteomonde.fr</a></dd>
+          </div>
+          <div class="info-row">
+            <dt>Téléphone</dt>
+            <dd>+33 1 23 45 67 89</dd>
+          </div>
+        </dl>
+      </address>
+    </section>
+
+    <section class="contact-section" aria-labelledby="mentions-legales">
+      <h3 id="mentions-legales">Mentions légales</h3>
+      <dl>
+        <div class="info-row">
+          <dt>Éditeur du site</dt>
+          <dd>CentraleSupélec Inc.</dd>
+        </div>
+        <div class="info-row">
+          <dt>Siège social</dt>
+          <dd>3 rue Joliot-Curie, 91190 Gif-sur-Yvette, France</dd>
+        </div>
+        <div class="info-row">
+          <dt>Forme juridique</dt>
+          <dd>Société par actions simplifiée (SAS)</dd>
+        </div>
+        <div class="info-row">
+          <dt>SIRET</dt>
+          <dd>123 456 789 00012</dd>
+        </div>
+        <div class="info-row">
+          <dt>Directeur de la publication</dt>
+          <dd>Les Métérologues Associés</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="contact-section" aria-labelledby="infos-techniques">
+      <h3 id="infos-techniques">Informations techniques</h3>
+      <dl>
+        <div class="info-row">
+          <dt>Hébergeur</dt>
+          <dd>SuperCloud SAS, 42 avenue du Nuage, 75001 Paris</dd>
+        </div>
+        <div class="info-row">
+          <dt>Source des données météo</dt>
+          <dd>OpenWeatherMap API</dd>
+        </div>
+        <div class="info-row">
+          <dt>Technologies utilisées</dt>
+          <dd>HTML5, CSS3, JavaScript</dd>
+        </div>
+        <div class="info-row">
+          <dt>Version</dt>
+          <dd>1.0.0</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="contact-section" aria-labelledby="donnees-perso">
+      <h3 id="donnees-perso">Données personnelles</h3>
+      <p>
+        Ce site ne collecte aucune donnée personnelle. Aucun cookie de traçage n'est utilisé.
+        Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression de vos données.
+        Pour exercer ce droit, contactez-nous à <a href="mailto:rgpd@meteomonde.fr">rgpd@meteomonde.fr</a>.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 CentraleSupélec Inc. — <a href="contact.html">Mentions légales</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
